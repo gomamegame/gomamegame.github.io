@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Yakyuu-ban</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <div id="scoreboard">
+            <div class="score-panel">
+                <div class="team-score">
+                    <span class="team-name">PLAYER</span>
+                    <span id="player-score" class="score-value">0</span>
+                </div>
+                <div class="inning-info">
+                    <div id="inning-display">1st Top</div>
+                    <div class="outs">
+                        <span>OUT:</span>
+                        <div class="out-indicator" id="out-1"></div>
+                        <div class="out-indicator" id="out-2"></div>
+                    </div>
+                </div>
+                <div class="team-score">
+                    <span class="team-name">CPU</span>
+                    <span id="cpu-score" class="score-value">0</span>
+                </div>
+            </div>
+            <div class="runners-panel">
+                <div class="base" id="base-2">2</div>
+                <div class="base" id="base-1">1</div>
+                <div class="base" id="base-3">3</div>
+            </div>
+        </div>
+        
+        <canvas id="game-board" width="600" height="800"></canvas>
+
+        <div id="controls">
+            <button id="pitch-btn">PITCH (Space)</button>
+            <button id="bat-btn">BAT (Enter)</button>
+        </div>
+        <div id="message-overlay" class="hidden">
+            <h2 id="message-text">PLAY BALL!</h2>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

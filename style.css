@@ -1,0 +1,195 @@
+:root {
+    --field-green: #2e7d32;
+    --dirt-brown: #795548;
+    --wall-color: #455a64;
+    --ui-bg: #263238;
+    --text-color: #eceff1;
+    --accent-color: #ffca28;
+    --out-color: #f44336;
+    --base-on-color: #ffeb3b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #121212;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#game-container {
+    position: relative;
+    background-color: var(--wall-color);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+#scoreboard {
+    width: 100%;
+    background-color: var(--ui-bg);
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid #546e7a;
+}
+
+.score-panel {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.team-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.team-name {
+    font-size: 0.8rem;
+    color: #b0bec5;
+}
+
+.score-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.inning-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+#inning-display {
+    font-weight: bold;
+    color: #fff;
+}
+
+.outs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+}
+
+.out-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #37474f;
+    border: 1px solid #546e7a;
+}
+
+.out-indicator.active {
+    background-color: var(--out-color);
+    box-shadow: 0 0 5px var(--out-color);
+}
+
+.runners-panel {
+    position: relative;
+    width: 60px;
+    height: 60px;
+}
+
+.base {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: #37474f; /* Empty base */
+    transform: rotate(45deg);
+    border: 1px solid #546e7a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0; /* Hide text */
+}
+
+.base.active {
+    background-color: var(--base-on-color);
+    box-shadow: 0 0 5px var(--base-on-color);
+}
+
+#base-2 { top: 5px; left: 22px; } /* 2nd base */
+#base-1 { top: 22px; right: 5px; } /* 1st base */
+#base-3 { top: 22px; left: 5px; } /* 3rd base */
+
+canvas {
+    background-color: var(--field-green);
+    border-radius: 5px;
+    border: 4px solid #3e2723; /* Wood-like border */
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+    cursor: crosshair;
+}
+
+#controls {
+    display: flex;
+    gap: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+    text-transform: uppercase;
+}
+
+#pitch-btn {
+    background-color: #2196f3;
+    color: white;
+}
+
+#bat-btn {
+    background-color: #ff5722;
+    color: white;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#message-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 20px 40px;
+    border-radius: 10px;
+    border: 2px solid var(--accent-color);
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 10;
+}
+
+#message-overlay.hidden {
+    opacity: 0;
+}
+
+#message-text {
+    color: var(--accent-color);
+    font-size: 2.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
